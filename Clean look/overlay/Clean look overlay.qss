@@ -178,7 +178,7 @@ Gui--OverlayTabWidget Gui--TreePanel QTreeView::item {
   padding: 0px 3px 0px 0px;
 }
 Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:!selected:hover {
-  background-color: transparent;
+  background: none;
   border-image: url(qss:overlay/icons/tree-label-hover.svg) 3 3 3 3 stretch stretch;
 }
 Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:selected {

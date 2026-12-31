@@ -30,7 +30,7 @@ SETTINGS = {
     "BaseApp/MainWindow/Toolbars": {"File": True, "Edit": True, "View": True, "Workbench": True, "Clipboard": False, "Macro": False,
                                     "Individual Views": False, "Structure": False, "Help": False},
     "BaseApp/MainWindow/DockWindows/OverlayLeft": {"Widgets": "Model,", "Width": 320, "Transparent": True},
-    "BaseApp/MainWindow/DockWindows/OverlayRight": {"Widgets": "Tasks,", "Width": 340, "Transparent": True, "TaskShow": True},
+    "BaseApp/MainWindow/DockWindows/OverlayRight": {"Widgets": "Tasks,", "Width": 340, "Offset2": 70, "Transparent": True, "TaskShow": True},
     "Tux/PersistentToolbars/User/PartDesignWorkbench": bars("Part Design Helper Features", "Part Design Modeling Features",
                                                             "Part Design Dress-Up Features", "Part Design Transformation Features"),
     "Tux/PersistentToolbars/User/SketcherWorkbench": bars("Sketcher", "Edit Mode", "Geometries", "Constraints", "Sketcher Tools",
