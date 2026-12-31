@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>Clean look</name>
+  <description>A calm dark look: two thin rows at the top, workbenches as tabs, the model tree and the task panel floating over the 3D view.</description>
+  <version>0.1.0</version>
+  <date>2026-12-31</date>
+  <maintainer email="338854577+AlataloAleks@users.noreply.github.com">AlataloAleks</maintainer>
+  <license file="LICENSE">LGPL-2.1-or-later</license>
+  <content>
+    <preferencepack>
+      <name>Clean look</name>
+      <description>Two thin rows at the top, workbenches as tabs, floating model tree and task panel, dark. Restart FreeCAD after applying.</description>
+      <version>0.1.0</version>
+      <tag>dark</tag>
+      <tag>layout</tag>
+    </preferencepack>
+  </content>
+</package>
