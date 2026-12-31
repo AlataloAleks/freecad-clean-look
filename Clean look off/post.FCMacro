@@ -12,7 +12,7 @@ WHOLE = ("MainWindow/Toolbars", "MainWindow/MenuBarLeft", "MainWindow/MenuBarRig
          "MainWindow/DockWindows/OverlayBottom", "Preferences/TreeView", "Preferences/Workbenches")
 SOME = {
     'Preferences/Editor': ('Block comment', 'Bookmark', 'Breakpoint', 'Character', 'Class name', 'Comment', 'Current line highlight', 'Define name', 'Keyword', 'Number', 'Operator', 'Python error', 'Python output', 'String', 'Text'),
-    'Preferences/General': ('MenuBarIconSize', 'ShowTaskWatcher', 'ToolbarIconSize'),
+    'Preferences/General': ('MenuBarIconSize', 'ToolbarIconSize'),
     'Preferences/MainWindow': ('MainWindowState', 'OverlayActiveStyleSheet', 'QtStyle', 'StyleSheet', 'Theme'),
     'Preferences/Mod/Arch': ('ColorHelpers', 'PanelColor', 'RebarColor', 'StructureColor', 'WallColor', 'WindowColor', 'WindowGlassColor', 'defaultSpaceColor'),
     'Preferences/Mod/CAM': ('DefaultBBoxNormalColor', 'DefaultBBoxSelectionColor', 'DefaultHighlightPathColor', 'DefaultNormalPathColor', 'DefaultPathMarkerColor', 'DefaultProbePathColor', 'DefaultRapidPathColor'),

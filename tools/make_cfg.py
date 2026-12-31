@@ -15,7 +15,7 @@ def bars(*names):
 
 
 SETTINGS = {
-    "BaseApp/Preferences/General": {"ToolbarIconSize": 20, "MenuBarIconSize": 18, "ShowTaskWatcher": False},
+    "BaseApp/Preferences/General": {"ToolbarIconSize": 20, "MenuBarIconSize": 18},
     "BaseApp/Preferences/Workbenches": {
         "WorkbenchSelectorType": 1, "WorkbenchSelectorItem": 0,
         "Ordered": "AssemblyWorkbench,PartDesignWorkbench,SketcherWorkbench,PartWorkbench,CAMWorkbench,TechDrawWorkbench",

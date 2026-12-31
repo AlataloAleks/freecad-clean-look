@@ -204,3 +204,7 @@ Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="content"] {
   border: none;
   border-radius: 0px;
 }
+Gui--OverlayTabWidget QSint--ActionGroup QGroupBox {
+  background-color: rgb(54, 54, 54);
+  border: 1px solid rgb(70, 70, 70);
+}
