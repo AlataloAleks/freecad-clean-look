@@ -159,3 +159,48 @@ Gui--OverlayToolButton[objectName="OBTN AutoMode"] {
 Gui--OverlayToolButton[objectName="OBTN AutoMode"]:hover {
   image: url(qss:@IconsLocationFolderName/mode-@StylesheetIconsColor.svg);
 }
+
+
+/*==================================================================================================
+Clean look: what differs from FreeCAD's "Freecad Overlay.qss"
+==================================================================================================*/
+
+/* model tree: no background, no frame, every name on a small dark label */
+Gui--OverlayTabWidget Gui--TreePanel QTreeView {
+  background-color: transparent;
+  border: none;
+  show-decoration-selected: 0;
+}
+/* A background colour here would fill the whole row, a border image only fills the name. */
+Gui--OverlayTabWidget Gui--TreePanel QTreeView::item {
+  border: 3px solid transparent;
+  border-image: url(qss:overlay/icons/tree-label.svg) 3 3 3 3 stretch stretch;
+  padding: 0px 3px 0px 0px;
+}
+Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:!selected:hover {
+  background-color: transparent;
+  border-image: url(qss:overlay/icons/tree-label-hover.svg) 3 3 3 3 stretch stretch;
+}
+Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:selected {
+  border-image: none;
+  background-color: @AccentBackgroundColor;
+}
+
+/* property editor: dark, no frame */
+Gui--OverlayTabWidget Gui--PropertyEditor--PropertyEditor {
+  background-color: transparent;
+  border: none;
+  qproperty-itemBackground: rgba(38, 38, 38, 225);
+}
+
+/* task panel: dark collapsible sections */
+Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="header"] {
+  background-color: rgb(34, 34, 34);
+  border: none;
+  border-radius: 0px;
+}
+Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="content"] {
+  background-color: rgba(43, 43, 43, 240);
+  border: none;
+  border-radius: 0px;
+}

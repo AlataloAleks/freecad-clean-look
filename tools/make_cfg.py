@@ -18,12 +18,12 @@ SETTINGS = {
         "Ordered": "AssemblyWorkbench,PartDesignWorkbench,SketcherWorkbench,PartWorkbench,CAMWorkbench,TechDrawWorkbench",
         "Disabled": "NoneWorkbench,BIMWorkbench,DraftWorkbench,FemWorkbench,InspectionWorkbench,MaterialWorkbench,MeshWorkbench,"
                     "OpenSCADWorkbench,PointsWorkbench,ReverseEngineeringWorkbench,RobotWorkbench,SpreadsheetWorkbench,SurfaceWorkbench,TestWorkbench"},
-    "BaseApp/Preferences/MainWindow": {"Theme": "Clean look", "StyleSheet": "FreeCAD.qss", "QtStyle": "FreeCAD",
+    "BaseApp/Preferences/MainWindow": {"Theme": "Clean look", "StyleSheet": "Clean look.qss", "QtStyle": "FreeCAD",
                                        "OverlayActiveStyleSheet": "Clean look overlay.qss"},
     "BaseApp/Preferences/View": {
         "Simple": True, "Gradient": False, "RadialGradient": False, "UseBackgroundColorMid": False, "BackgroundColor": c(0x3F3F3F),
         "DockOverlayHideTabBar": True},
-    "BaseApp/Preferences/TreeView": {"ItemBackground": c(0x222222, 0xD8), "ItemBackgroundPadding": 8, "HideHeaderView": True,
+    "BaseApp/Preferences/TreeView": {"ItemBackground": 0, "ItemBackgroundPadding": 8, "HideHeaderView": True,
                                      "HideScrollBar": True, "HideColumn": True},
     "BaseApp/MainWindow/MenuBarLeft": {"File": 0, "Edit": 1, "View": 2},
     "BaseApp/MainWindow/MenuBarRight": {"Workbench": 0},
