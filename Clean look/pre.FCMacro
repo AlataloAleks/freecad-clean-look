@@ -2,12 +2,22 @@
 # FreeCAD runs this before the settings of the pack go in: keeps the settings from before,
 # for "Clean look off". Applying the look a second time does not touch that copy.
 import os
+import xml.etree.ElementTree as X
 
 import FreeCAD
 
 folder = os.path.join(FreeCAD.getUserAppDataDir(), "CleanLook")
+copy = os.path.join(folder, "before.cfg")
 window = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/MainWindow")
-if window.GetString("Theme") != "Clean look" or not os.path.exists(os.path.join(folder, "before.cfg")):
+if window.GetString("StyleSheet") != "Clean look.qss" or not os.path.exists(copy):
     os.makedirs(folder, exist_ok=True)
-    FreeCAD.ParamGet("User parameter:BaseApp").Export(os.path.join(folder, "before.cfg"))
+    FreeCAD.ParamGet("User parameter:BaseApp").Export(copy)
     FreeCAD.ParamGet("User parameter:Tux/PersistentToolbars/User").Export(os.path.join(folder, "before-toolbars.cfg"))
+    # the preferences window has written the new theme name already, the settings file has the old one
+    theme = './/FCParamGroup[@Name="MainWindow"]/FCText[@Name="Theme"]'
+    old = X.parse(FreeCAD.ConfigGet("UserParameter")).getroot().find(theme)
+    tree = X.parse(copy)
+    for entry in tree.getroot().findall(theme):
+        if old is not None and old.text != "Clean look":
+            entry.text = old.text
+    tree.write(copy, encoding="UTF-8", xml_declaration=True)

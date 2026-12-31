@@ -15,6 +15,7 @@ import time
 import xml.etree.ElementTree as X
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD = os.path.dirname(HERE)  # the folder Mod, when this runs from the installed add-on
 PACK = os.path.join(HERE, "Clean look", "Clean look.cfg")
 
 
@@ -41,6 +42,10 @@ def main():
         copy = cfg + time.strftime(".before-clean-look-%Y%m%d-%H%M%S")
         shutil.copy2(cfg, copy)
         t = X.parse(cfg)
+        style = t.getroot().find('.//FCParamGroup[@Name="Preferences"]/FCParamGroup[@Name="MainWindow"]/FCText[@Name="StyleSheet"]')
+        if os.path.basename(MOD) == "Mod" and (style is None or style.text != "Clean look.qss"):  # for "Clean look off" inside FreeCAD
+            os.makedirs(os.path.join(os.path.dirname(MOD), "CleanLook"), exist_ok=True)
+            shutil.copy2(cfg, os.path.join(os.path.dirname(MOD), "CleanLook", "before.cfg"))
         merge(X.parse(PACK).getroot(), t.getroot())
         t.write(cfg + ".new", encoding="UTF-8", xml_declaration=True)
         os.replace(cfg + ".new", cfg)

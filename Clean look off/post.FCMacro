@@ -6,13 +6,28 @@ import xml.etree.ElementTree as X
 import FreeCAD
 from PySide import QtWidgets
 
-# whole groups about the layout; of the other two groups only what the pack sets
+# whole groups about the layout; of the other groups only what the pack sets (written by tools/make_cfg.py)
 WHOLE = ("MainWindow/Toolbars", "MainWindow/MenuBarLeft", "MainWindow/MenuBarRight", "MainWindow/DockWindows",
          "MainWindow/DockWindows/OverlayLeft", "MainWindow/DockWindows/OverlayRight", "MainWindow/DockWindows/OverlayTop",
          "MainWindow/DockWindows/OverlayBottom", "Preferences/TreeView", "Preferences/Workbenches")
-SOME = {"Preferences/General": ("ToolbarIconSize", "MenuBarIconSize", "ShowTaskWatcher"),
-        "Preferences/MainWindow": ("Theme", "StyleSheet", "QtStyle", "OverlayActiveStyleSheet", "MainWindowState"),
-        "Preferences/View": ("Simple", "Gradient", "RadialGradient", "UseBackgroundColorMid", "BackgroundColor", "DockOverlayHideTabBar")}
+SOME = {
+    'Preferences/Editor': ('Block comment', 'Bookmark', 'Breakpoint', 'Character', 'Class name', 'Comment', 'Current line highlight', 'Define name', 'Keyword', 'Number', 'Operator', 'Python error', 'Python output', 'String', 'Text'),
+    'Preferences/General': ('MenuBarIconSize', 'ShowTaskWatcher', 'ToolbarIconSize'),
+    'Preferences/MainWindow': ('MainWindowState', 'OverlayActiveStyleSheet', 'QtStyle', 'StyleSheet', 'Theme'),
+    'Preferences/Mod/Arch': ('ColorHelpers', 'PanelColor', 'RebarColor', 'StructureColor', 'WallColor', 'WindowColor', 'WindowGlassColor', 'defaultSpaceColor'),
+    'Preferences/Mod/CAM': ('DefaultBBoxNormalColor', 'DefaultBBoxSelectionColor', 'DefaultHighlightPathColor', 'DefaultNormalPathColor', 'DefaultPathMarkerColor', 'DefaultProbePathColor', 'DefaultRapidPathColor'),
+    'Preferences/Mod/Draft': ('constructioncolor', 'gridColor', 'gridTransparency', 'snapcolor'),
+    'Preferences/Mod/Measure/Appearance': ('DefaultLineColor', 'DefaultTextBackgroundColor', 'DefaultTextColor'),
+    'Preferences/Mod/PartDesign': ('DefaultDatumLineColor',),
+    'Preferences/Mod/Sketcher/General': ('GridDivLineColor', 'GridLineColor', 'SketchFaceColor'),
+    'Preferences/Mod/Spreadsheet': ('AliasedCellBackgroundColor', 'NegativeNumberColor', 'PositiveNumberColor', 'TextColor'),
+    'Preferences/Mod/TechDraw/Colors': ('Background', 'CutSurfaceColor', 'FaceColor', 'GeomHatch', 'Hatch', 'HiddenColor', 'LightTextColor', 'NormalColor', 'PreSelectColor', 'SelectColor'),
+    'Preferences/Mod/TechDraw/Decorations': ('CenterColor', 'HighlightColor', 'SectionColor', 'VertexColor'),
+    'Preferences/NaviCube': ('Color',),
+    'Preferences/OutputWindow': ('colorError', 'colorLogging', 'colorText', 'colorWarning'),
+    'Preferences/Themes': ('ThemeAccentColor1', 'ThemeAccentColor2', 'ThemeAccentColor3'),
+    'Preferences/View': ('AnnotationTextColor', 'AxisLetterColor', 'BackgroundColor', 'BoundingBoxColor', 'CbLabelColor', 'ConstrainedDimColor', 'ConstrainedIcoColor', 'ConstructionColor', 'CreateLineColor', 'CursorCrosshairColor', 'CursorTextColor', 'DeactivatedConstrDimColor', 'DefaultShapeColor', 'DefaultShapeLineColor', 'DockOverlayHideTabBar', 'EditedEdgeColor', 'EditedVertexColor', 'ExprBasedConstrDimColor', 'ExternalColor', 'FullyConstrainedColor', 'FullyConstraintConstructionElementColor', 'FullyConstraintConstructionPointColor', 'FullyConstraintElementColor', 'FullyConstraintInternalAlignmentColor', 'Gradient', 'HighlightColor', 'InternalAlignedGeoColor', 'InvalidSketchColor', 'NonDrivingConstrDimColor', 'RadialGradient', 'SelectionColor', 'Simple', 'SketchEdgeColor', 'SketchVertexColor', 'UseBackgroundColorMid'),
+}
 KINDS = {"FCBool": ("Boolean", "Bool", lambda v: v == "1"), "FCInt": ("Integer", "Int", int), "FCUInt": ("Unsigned Long", "Unsigned", int),
          "FCFloat": ("Float", "Float", float), "FCText": ("String", "String", str)}
 
@@ -37,15 +52,18 @@ def put_back(group, old, only=None):
 
 folder = os.path.join(FreeCAD.getUserAppDataDir(), "CleanLook")
 if os.path.exists(os.path.join(folder, "before.cfg")):
-    old = group_in(X.parse(os.path.join(folder, "before.cfg")).getroot(), "Root")
+    # the copy is the group BaseApp (made inside FreeCAD) or a whole settings file (made by tools/clean_look.py)
+    whole = X.parse(os.path.join(folder, "before.cfg")).getroot()
+    old, bars = group_in(whole, "Root/BaseApp"), group_in(whole, "Root/Tux/PersistentToolbars/User")
+    if not len(old):
+        old, bars = group_in(whole, "Root"), group_in(X.parse(os.path.join(folder, "before-toolbars.cfg")).getroot(), "Root")
     for path in WHOLE:
         put_back(FreeCAD.ParamGet("User parameter:BaseApp/" + path), group_in(old, path))
     for path, names in SOME.items():
         put_back(FreeCAD.ParamGet("User parameter:BaseApp/" + path), group_in(old, path), names)
-    old = group_in(X.parse(os.path.join(folder, "before-toolbars.cfg")).getroot(), "Root")
     now = FreeCAD.ParamGet("User parameter:Tux/PersistentToolbars/User")
     for name in now.GetGroups():
-        put_back(now.GetGroup(name), group_in(old, name))
+        put_back(now.GetGroup(name), group_in(bars, name))
     # the preferences window is open now and writes the theme it shows when it is closed with OK
     theme = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/MainWindow").GetString("Theme")
     for window in QtWidgets.QApplication.topLevelWidgets():

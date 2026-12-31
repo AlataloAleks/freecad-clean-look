@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Writes "Clean look/Clean look.cfg" and "Clean look/post.FCMacro". Every setting of the pack is in the table below."""
+"""Writes "Clean look/Clean look.cfg" and "Clean look/post.FCMacro", and the list of settings in
+"Clean look off/post.FCMacro". The layout is in the table below; all other colours are those of FreeCAD's own theme FreeCAD Dark."""
 import os
+import re
+import sys
 import xml.etree.ElementTree as X
 
 c = lambda rgb, a=255: (rgb << 8) + a  # FreeCAD keeps colours as 0xRRGGBBAA
@@ -40,21 +43,40 @@ SETTINGS = {
 }
 
 
+TYPES = {"FCBool": lambda v: v == "1", "FCInt": int, "FCUInt": int, "FCText": str}
+DARK = sys.argv[1] if len(sys.argv) > 1 else "/usr/share/freecad/Gui/PreferencePacks/FreeCAD Dark/FreeCAD Dark.cfg"
+
+
+def with_dark():
+    """The settings of FreeCAD Dark, then those of this pack. {(group, name): (kind, value)}"""
+    out = {}
+
+    def walk(e, path):
+        for x in e:
+            if x.tag == "FCParamGroup":
+                walk(x, path + [x.get("Name")])
+            else:
+                out["/".join(path), x.get("Name")] = x.tag, TYPES[x.tag](x.get("Value") if x.tag != "FCText" else x.text or "")
+    walk(X.parse(DARK).getroot()[0], [])
+    for path, values in SETTINGS.items():
+        for k, v in values.items():
+            kind = "FCBool" if isinstance(v, bool) else "FCText" if isinstance(v, str) else "FCUInt" if "Color" in k or k == "ItemBackground" else "FCInt"
+            out[path, k] = kind, v
+    return out
+
+
 def tree(settings):
     top = X.Element("FCParameters")
     root = X.SubElement(top, "FCParamGroup", Name="Root")
-    for path, values in settings.items():
+    for (path, k), (kind, v) in sorted(settings.items()):
         g = root
         for n in path.split("/"):
             found = [x for x in g if x.tag == "FCParamGroup" and x.get("Name") == n]
             g = found[0] if found else X.SubElement(g, "FCParamGroup", Name=n)
-        for k, v in values.items():
-            if isinstance(v, bool):
-                X.SubElement(g, "FCBool", Name=k, Value=str(int(v)))
-            elif isinstance(v, int):
-                X.SubElement(g, "FCUInt" if "Color" in k or k == "ItemBackground" else "FCInt", Name=k, Value=str(v))
-            else:
-                X.SubElement(g, "FCText", Name=k).text = v
+        if kind == "FCText":
+            X.SubElement(g, kind, Name=k).text = v
+        else:
+            X.SubElement(g, kind, Name=k, Value=str(int(v)))
     X.indent(top)
     return top
 
@@ -80,10 +102,21 @@ for bar in window.findChildren(QtWidgets.QToolBar):
 '''
 
 if __name__ == "__main__":
+    ALL = with_dark()
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(here, "Clean look", "Clean look.cfg"), "wb") as f:
-        f.write(b'<?xml version="1.0" encoding="UTF-8" standalone="no" ?>\n' + X.tostring(tree(SETTINGS), encoding="UTF-8", xml_declaration=False) + b"\n")
-    print(sum(len(v) for v in SETTINGS.values()), "settings")
+        f.write(b'<?xml version="1.0" encoding="UTF-8" standalone="no" ?>\n' + X.tostring(tree(ALL), encoding="UTF-8", xml_declaration=False) + b"\n")
+    print(sum(len(v) for v in SETTINGS.values()), "layout settings,", len(ALL), "with the colours of FreeCAD Dark")
     order = {k.split("/")[-1]: v["Top"] for k, v in SETTINGS.items() if k.startswith("Tux/")}
     with open(os.path.join(here, "Clean look", "post.FCMacro"), "w") as f:
         f.write(MACRO % "".join("    %r:\n        %r,\n" % x for x in order.items()))
+    off = os.path.join(here, "Clean look off", "post.FCMacro")
+    text = open(off).read()
+    whole = re.findall(r'"([^"]+)"', re.search(r"WHOLE = \((.*?)\)", text, re.S).group(1))
+    some = {"Preferences/MainWindow": {"MainWindowState"}}
+    for path, k in ALL:
+        if path.startswith("BaseApp/") and path[8:] not in whole:
+            some.setdefault(path[8:], set()).add(k)
+    table = "".join("    %r: %r,\n" % (p, tuple(sorted(n))) for p, n in sorted(some.items()))
+    with open(off, "w") as f:
+        f.write(re.sub(r"SOME = \{.*?\n\}\n", lambda m: "SOME = {\n" + table + "}\n", text, flags=re.S))

@@ -30,6 +30,7 @@ def in_dialog():
             r = names.index("Clean look off")
             next(t.cellWidget(r, c) for c in range(t.columnCount()) if isinstance(t.cellWidget(r, c), QtWidgets.QPushButton)).click()
             pump(1)
+            log("after Apply: theme", par("Preferences/MainWindow").GetString("Theme"), "box", [b.currentText() for x in QtWidgets.QApplication.topLevelWidgets() for b in x.findChildren(QtWidgets.QComboBox, "themesCombobox")])
     except Exception:
         check(False, traceback.format_exc())
     finally:
