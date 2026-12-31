@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Writes "Clean look/Clean look.cfg" and "Clean look/post.FCMacro", and the list of settings in
+"""Writes "Clean look/Clean look.cfg", "Clean look/post.FCMacro" and SETTINGS.md, and the list of settings in
 "Clean look off/post.FCMacro". The layout is in the table below; all other colours are those of FreeCAD's own theme FreeCAD Dark."""
 import os
 import re
@@ -120,3 +120,11 @@ if __name__ == "__main__":
     table = "".join("    %r: %r,\n" % (p, tuple(sorted(n))) for p, n in sorted(some.items()))
     with open(off, "w") as f:
         f.write(re.sub(r"SOME = \{.*?\n\}\n", lambda m: "SOME = {\n" + table + "}\n", text, flags=re.S))
+    show = lambda kind, k, v: "`%s`" % ("#%08X" % v if kind == "FCUInt" else v)
+    mine = {(p, k) for p, v in SETTINGS.items() for k in v}
+    rows = lambda keys: "".join("| %s | %s | %s |\n" % (p, k, show(ALL[p, k][0], k, ALL[p, k][1])) for p, k in sorted(keys))
+    with open(os.path.join(here, "SETTINGS.md"), "w") as f:
+        f.write("# Every setting Clean look changes\n\nMade by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: "
+                "not the navigation style, units, shortcuts, recent files or window size.\n\n## Layout (%d)\n\n| Group | Setting | Value |\n|---|---|---|\n" % len(mine)
+                + rows(mine) + "\n## Colours, the same as FreeCAD's own theme FreeCAD Dark (%d)\n\n| Group | Setting | Value |\n|---|---|---|\n" % (len(ALL) - len(mine))
+                + rows(set(ALL) - mine))
