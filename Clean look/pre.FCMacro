@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# FreeCAD runs this before the settings of the pack go in: keeps the settings from before,
+# for "Clean look off". Applying the look a second time does not touch that copy.
+import os
+
+import FreeCAD
+
+folder = os.path.join(FreeCAD.getUserAppDataDir(), "CleanLook")
+window = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/MainWindow")
+if window.GetString("Theme") != "Clean look" or not os.path.exists(os.path.join(folder, "before.cfg")):
+    os.makedirs(folder, exist_ok=True)
+    FreeCAD.ParamGet("User parameter:BaseApp").Export(os.path.join(folder, "before.cfg"))
+    FreeCAD.ParamGet("User parameter:Tux/PersistentToolbars/User").Export(os.path.join(folder, "before-toolbars.cfg"))

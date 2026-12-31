@@ -74,7 +74,7 @@ def test():
     Gui.activeDocument().resetEdit()
     pump(0.6)
     task = mw().findChild(QtWidgets.QDockWidget, "Tasks")
-    shown = [w for w in task.findChildren(QtWidgets.QWidget) if w.isVisible() and w.metaObject().className() == 'QSint::ActionGroup']
+    shown = [w for w in task.findChildren(QtWidgets.QWidget) if w.isVisible() and w.inherits('QSint::ActionGroup')]
     check(not shown, "the task panel is gone without a task: visible=%s %s" % (right.isVisible(), right.geometry().getRect()))
     picture("mouse_4_after.png")
 

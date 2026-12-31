@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Made by tools/make_cfg.py. FreeCAD runs this after the settings of the pack are in.
+# All toolbars of a workbench in one row: FreeCAD keeps their order outside the part of the
+# settings that a preference pack can change.
+import FreeCAD
+import FreeCADGui
+from PySide import QtWidgets
+
+for name, order in {
+    'PartDesignWorkbench':
+        'File,Edit,View,Workbench,Part Design Helper Features,Part Design Modeling Features,Part Design Dress-Up Features,Part Design Transformation Features',
+    'SketcherWorkbench':
+        'File,Edit,View,Workbench,Sketcher,Edit Mode,Geometries,Constraints,Sketcher Tools,B-Spline Tools,Visual Helpers',
+    'AssemblyWorkbench':
+        'File,Edit,View,Workbench,Assembly,Assembly Joints',
+    'PartWorkbench':
+        'File,Edit,View,Workbench,Solids,Part Tools,Boolean Tools',
+}.items():
+    group = FreeCAD.ParamGet("User parameter:Tux/PersistentToolbars/User/" + name)
+    group.SetBool("Saved", True)
+    group.SetString("Top", order)
+window = FreeCADGui.getMainWindow()
+for bar in window.findChildren(QtWidgets.QToolBar):
+    if bar.parent() is window:
+        window.removeToolBarBreak(bar)

@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Puts back every setting that "Clean look" changed, from the copy it made. Restart FreeCAD after it.
+import os
+import xml.etree.ElementTree as X
+
+import FreeCAD
+from PySide import QtWidgets
+
+# whole groups about the layout; of the other two groups only what the pack sets
+WHOLE = ("MainWindow/Toolbars", "MainWindow/MenuBarLeft", "MainWindow/MenuBarRight", "MainWindow/DockWindows",
+         "MainWindow/DockWindows/OverlayLeft", "MainWindow/DockWindows/OverlayRight", "MainWindow/DockWindows/OverlayTop",
+         "MainWindow/DockWindows/OverlayBottom", "Preferences/TreeView", "Preferences/Workbenches")
+SOME = {"Preferences/General": ("ToolbarIconSize", "MenuBarIconSize", "ShowTaskWatcher"),
+        "Preferences/MainWindow": ("Theme", "StyleSheet", "QtStyle", "OverlayActiveStyleSheet", "MainWindowState"),
+        "Preferences/View": ("Simple", "Gradient", "RadialGradient", "UseBackgroundColorMid", "BackgroundColor", "DockOverlayHideTabBar")}
+KINDS = {"FCBool": ("Boolean", "Bool", lambda v: v == "1"), "FCInt": ("Integer", "Int", int), "FCUInt": ("Unsigned Long", "Unsigned", int),
+         "FCFloat": ("Float", "Float", float), "FCText": ("String", "String", str)}
+
+
+def group_in(root, path):
+    for name in path.split("/") if path else ():
+        root = next((x for x in root if x.tag == "FCParamGroup" and x.get("Name") == name), None)
+        if root is None:
+            return []
+    return root
+
+
+def put_back(group, old, only=None):
+    old = {(x.tag, x.get("Name")): x for x in old if x.tag in KINDS and (only is None or x.get("Name") in only)}
+    for kind, name, _ in group.GetContents() or []:
+        tag = next((t for t, k in KINDS.items() if k[0] == kind), None)
+        if tag and (tag, name) not in old and (only is None or name in only):
+            getattr(group, "Rem" + KINDS[tag][1])(name)
+    for (tag, name), x in old.items():
+        getattr(group, "Set" + KINDS[tag][1])(name, KINDS[tag][2](x.get("Value") if tag != "FCText" else x.text or ""))
+
+
+folder = os.path.join(FreeCAD.getUserAppDataDir(), "CleanLook")
+if os.path.exists(os.path.join(folder, "before.cfg")):
+    old = group_in(X.parse(os.path.join(folder, "before.cfg")).getroot(), "Root")
+    for path in WHOLE:
+        put_back(FreeCAD.ParamGet("User parameter:BaseApp/" + path), group_in(old, path))
+    for path, names in SOME.items():
+        put_back(FreeCAD.ParamGet("User parameter:BaseApp/" + path), group_in(old, path), names)
+    old = group_in(X.parse(os.path.join(folder, "before-toolbars.cfg")).getroot(), "Root")
+    now = FreeCAD.ParamGet("User parameter:Tux/PersistentToolbars/User")
+    for name in now.GetGroups():
+        put_back(now.GetGroup(name), group_in(old, name))
+    # the preferences window is open now and writes the theme it shows when it is closed with OK
+    theme = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/MainWindow").GetString("Theme")
+    for window in QtWidgets.QApplication.topLevelWidgets():
+        for box in window.findChildren(QtWidgets.QComboBox, "themesCombobox"):
+            box.setCurrentText(theme)
+    FreeCAD.Console.PrintMessage("Clean look is off. Restart FreeCAD.\n")
+else:
+    FreeCAD.Console.PrintError("Clean look off: no copy of the settings from before in %s\n" % folder)

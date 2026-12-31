@@ -173,13 +173,13 @@ Gui--OverlayTabWidget Gui--TreePanel QTreeView {
 }
 /* A background colour here would fill the whole row, a border image only fills the name. */
 Gui--OverlayTabWidget Gui--TreePanel QTreeView::item {
-  border: 3px solid transparent;
-  border-image: url(qss:overlay/icons/tree-label.svg) 3 3 3 3 stretch stretch;
+  border: 2px solid transparent;
+  border-image: url(qss:overlay/icons/tree-label.svg) 2 2 2 2 stretch stretch;
   padding: 0px 3px 0px 0px;
 }
 Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:!selected:hover {
   background: none;
-  border-image: url(qss:overlay/icons/tree-label-hover.svg) 3 3 3 3 stretch stretch;
+  border-image: url(qss:overlay/icons/tree-label-hover.svg) 2 2 2 2 stretch stretch;
 }
 Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:selected {
   border-image: none;

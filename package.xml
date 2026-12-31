@@ -9,9 +9,16 @@
   <content>
     <preferencepack>
       <name>Clean look</name>
+      <type>Theme</type>
       <description>Two thin rows at the top, workbenches as tabs, floating model tree and task panel, dark. Restart FreeCAD after applying.</description>
       <version>0.1.0</version>
       <tag>dark</tag>
+      <tag>layout</tag>
+    </preferencepack>
+    <preferencepack>
+      <name>Clean look off</name>
+      <description>Puts back the settings from before Clean look. Restart FreeCAD after applying.</description>
+      <version>0.1.0</version>
       <tag>layout</tag>
     </preferencepack>
   </content>

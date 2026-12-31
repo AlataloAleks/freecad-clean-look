@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Writes "Clean look/Clean look.cfg". Every setting of the pack is in the table below."""
+"""Writes "Clean look/Clean look.cfg" and "Clean look/post.FCMacro". Every setting of the pack is in the table below."""
 import os
 import xml.etree.ElementTree as X
 
@@ -12,7 +12,7 @@ def bars(*names):
 
 
 SETTINGS = {
-    "BaseApp/Preferences/General": {"ToolbarIconSize": 20, "MenuBarIconSize": 18},
+    "BaseApp/Preferences/General": {"ToolbarIconSize": 20, "MenuBarIconSize": 18, "ShowTaskWatcher": False},
     "BaseApp/Preferences/Workbenches": {
         "WorkbenchSelectorType": 1, "WorkbenchSelectorItem": 0,
         "Ordered": "AssemblyWorkbench,PartDesignWorkbench,SketcherWorkbench,PartWorkbench,CAMWorkbench,TechDrawWorkbench",
@@ -59,8 +59,31 @@ def tree(settings):
     return top
 
 
+# The preferences dialog only takes the BaseApp part of a pack, the order of the toolbars is outside it.
+MACRO = '''# SPDX-License-Identifier: LGPL-2.1-or-later
+# Made by tools/make_cfg.py. FreeCAD runs this after the settings of the pack are in.
+# All toolbars of a workbench in one row: FreeCAD keeps their order outside the part of the
+# settings that a preference pack can change.
+import FreeCAD
+import FreeCADGui
+from PySide import QtWidgets
+
+for name, order in {
+%s}.items():
+    group = FreeCAD.ParamGet("User parameter:Tux/PersistentToolbars/User/" + name)
+    group.SetBool("Saved", True)
+    group.SetString("Top", order)
+window = FreeCADGui.getMainWindow()
+for bar in window.findChildren(QtWidgets.QToolBar):
+    if bar.parent() is window:
+        window.removeToolBarBreak(bar)
+'''
+
 if __name__ == "__main__":
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(here, "Clean look", "Clean look.cfg"), "wb") as f:
         f.write(b'<?xml version="1.0" encoding="UTF-8" standalone="no" ?>\n' + X.tostring(tree(SETTINGS), encoding="UTF-8", xml_declaration=False) + b"\n")
     print(sum(len(v) for v in SETTINGS.values()), "settings")
+    order = {k.split("/")[-1]: v["Top"] for k, v in SETTINGS.items() if k.startswith("Tux/")}
+    with open(os.path.join(here, "Clean look", "post.FCMacro"), "w") as f:
+        f.write(MACRO % "".join("    %r:\n        %r,\n" % x for x in order.items()))
