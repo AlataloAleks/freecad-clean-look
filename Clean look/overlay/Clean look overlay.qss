@@ -1,210 +1,254 @@
-Gui--DockWnd--ReportOutput,
-Gui--TaskView--TaskView QScrollArea {
-  border: none;
- }
+/* Made by tools/make_theme.py of Clean look from OpenDark/overlay/OpenTheme_Overlay.qss of OpenTheme, (C) Obelisk79 and contributors,
+LGPL-2.1-or-later, https://github.com/obelisk79/OpenTheme (see NOTICE). Changed: image folder renamed, the part "Clean look" at the end added. */
 
-QTabWidget::pane{
+* {
+  background-color: @SurfaceBase;
+  alternate-background-color: @FieldBackground; }
+
+QTabWidget::pane {
   background-color: transparent;
-  border: transparent;
-}
-QAbstractItemView {
-  alternate-background-color: @PrimaryColor;
-  color: @TextForegroundColor;
-  border: 1px solid @GeneralBorderColor
-;
-}
+  border: transparent; }
+  QTabWidget::pane QTabBar {
+    background-color: transparent; }
 
-Gui--OverlayTitleBar,
-Gui--OverlaySplitterHandle {
-  background-color: @PrimaryColor;
- }
+/* The OverlayTabWidget is named as OverlayLeft, OverlayRight, OverlayTop, OverlayBottom.
+  To customize for each overlay docking site, use the following selector
 
-
-/* Overwrites Properties panel to use white text. */
- Gui--TreePanel QTreeView {
-  background-color: @PrimaryColor;
-  border: 0px solid   @TextForegroundColor;
-  color: @TextForegroundColor;
-  gridline-color: @GeneralGridLinesColor;
-  border-radius: 0px;
-}
-
- Gui--TreePanel QTreeView::item {
-  color: @TextForegroundColor;
-}
-
- Gui--TreePanel QTreeView::item:disabled {
-  color: @TextDisabledColor;
-}
-
- Gui--TreePanel QTreeView:disabled  {
-  color: @TextDisabledColor;
-}
-
-Gui--PropertyEditor--PropertyEditor {
-  qproperty-itemBackground: @TextEditFieldBackgroundColor;
-}
-
-Gui--OverlayTabWidget Gui--TreePanel QTreeView::item {
-  color: @TextForegroundColor;
-}
-
-Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:disabled {
-  color: @TextDisabledColor;
-}
-
+  Gui--OverlayTabWidget#OverlayLeft {}
+  */
 Gui--OverlayTabWidget {
-  qproperty-effectColor: @3DViewBackgroundRefColor;
-  qproperty-effectBlurRadius: 0;
-  qproperty-effectOffsetX: 0;
-  qproperty-effectOffsetY: 0;
-  qproperty-effectWidth: 1;
-  qproperty-effectHeight: 1;
-  qproperty-enableEffect: 1;
-}
-
- Gui--OverlayTabWidget#OverlayBottom {
-  qproperty-effectColor: @3DViewBackgroundRefColor;
-  qproperty-effectBlurRadius: 0;
+  qproperty-effectColor: rgba(33, 37, 41, 37%);
+  qproperty-effectBlurRadius: 20.0;
   qproperty-effectOffsetX: 0.0;
   qproperty-effectOffsetY: 0.0;
   qproperty-effectWidth: 1;
   qproperty-effectHeight: 1;
-  qproperty-enableEffect: 1;
-}
+  qproperty-enableEffect: 1; }
 
 Gui--OverlayTabWidget::pane {
-  background-color: transparent;
-  border: transparent;
-}
+  background-color: transparent; }
 
-QSint--ActionGroup QFrame[class="content"] {
-  border-bottom: 1px solid @GeneralBorderColor;
-  border-left: 1px solid @GeneralBorderColor;
-  border-right: 1px solid @GeneralBorderColor;
-  border-top-left-radius: 0px;
-  border-top-right-radius: 0px;
-  border-bottom-left-radius: 3px;
-  border-bottom-right-radius: 3px;
-}
+QHeaderView {
+  background: transparent; }
 
-QSint--ActionGroup QFrame[class="header"] {
-  border: 1px solid @GeneralBorderColor;
-  /* border-bottom: 0px solid @GeneralBorderColor; */
-  border-top-left-radius: 3px;
-  border-top-right-radius: 3px;
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
-}
-
-Gui--OverlayTabWidget::tab-bar:top,
-Gui--OverlayTabWidget::tab-bar:bottom {
-    left: 10px;
-    alignment: left;
-}
-
-Gui--OverlayTabWidget::tab-bar:left,
-Gui--OverlayTabWidget::tab-bar:right {
-    top: 10px;
-    alignment: top;
-}
-
-Gui--OverlayProxyWidget {
-  qproperty-hintColor: rgba(250, 250, 250, 0.6);
-  background-color: red;
-}
+QHeaderView::section {
+  color: @TextPrimary;
+  background-color: @OverlayHeaderBackground;
+  padding: 2px;
+  padding-left: 8px;
+  border: @BorderWidth solid @BorderStrong; }
 
 Gui--OverlayToolButton {
-  border: 0.5px solid transparent;
-  border-radius: 1px;
-}
+  background-color: transparent;
+  padding: 0px;
+  border: none; }
 
-Gui--OverlayToolButton:hover {
-  border: 0.5px solid @GeneralBorderColor;
-  background-color: @3DViewBackgroundRefColor;
-  border-radius: 1px;
-}
+Gui--OverlayToolButton::hover {
+  background: @SurfaceBase; }
 
-Gui--OverlayToolButton::pressed,
-Gui--OverlayToolButton:checked {
-  border: 0.5px solid @GeneralBorderColor;
-  border-radius: 1px;
-  background-color: @ThemeAccentColor1;
-}
+QListView {
+  background-color: @FieldBackground; }
+  QListView::indicator {
+    border-radius: @CornerRadius;
+    border-color: @IndicatorBorder; }
 
-Gui--OverlayToolButton:checked:hover {
-  border: 0.5px solid @ThemeAccentColor1;
-  background-color:  @3DViewBackgroundRefColor
-}
-Gui--OverlayToolButton[objectName="OBTN Transparent"] {
-  image: url(qss:@IconsLocationFolderName/transparent-lightgray.svg);
+QListView::item,
+QTreeView::item {
+  margin: 2px 0px;
+  padding: 1px 2px;
+  border: @BorderWidth solid transparent; }
+  QListView::item:selected, QListView::item:hover,
+  QTreeView::item:selected,
+  QTreeView::item:hover {
+    background: none;
+    border: none; }
+
+QListView::item:selected {
+  color: @TextOnAccent;
+  background-color: @AccentStrong;
+  border: @BorderWidth solid @BorderEmphasis; }
+
+QListView::item:hover:!selected {
+  color: @TextOnAccentSubtle;
+  background-color: @AccentSubtle;
+  border: @BorderWidth solid @AccentSubtleBorder; }
+
+#DocumentTreeItems::item {
+  border: @BorderWidth solid transparent;
+  border-radius: @CornerRadius;
+  background-color: @SurfaceBase; }
+  #DocumentTreeItems::item:hover {
+    color: @TextOnAccentSubtle;
+    background-color: @AccentSubtle;
+    border: @BorderWidth solid @AccentSubtleBorder; }
+  #DocumentTreeItems::item:selected {
+    color: @TextOnAccent;
+    background-color: @AccentStrong;
+    border: @BorderWidth solid @BorderEmphasis; }
+
+Gui--PropertyEditor--PropertyEditor {
+  qproperty-groupTextColor: @TextPrimary;
+  qproperty-groupBackground: @OverlayGroupBackground;
+  qproperty-itemBackground: @SurfaceBase; }
+
+Gui--CallTipsList::item {
+  background-color: @SurfaceBase; }
+
+Gui--CallTipsList::item::selected {
+  color: @TextOnAccent;
+  background-color: @AccentStrong;
+  border: @BorderWidth solid @BorderEmphasis; }
+
+/* Use the following selector to customize title bar for each side */
+/*
+  Gui--OverlayTabWidget#OverlayBottom Gui--OverlayTitleBar,
+  Gui--OverlayTabWidget#OverlayBottom QSplitter Gui--OverlaySplitterHandle {
+    background-color: qlineargradient(
+      spread:pad, x1:0, y1:1, x2:0, y2:0,
+      stop:0 #80202020, stop:1 #00202020);
   }
+  */
+Gui--OverlayTitleBar,
+Gui--OverlaySplitterHandle {
+  color: @TextSecondary;
+  background-color: @OverlayTitleBackground; }
 
-Gui--OverlayToolButton[objectName="OBTN Transparent"]:hover {
-  image: url(qss:@IconsLocationFolderName/transparent-@StylesheetIconsColor.svg);
-}
+QScrollArea#ClippingScrollArea,
+QWidget#ClippingScrollAreaContents {
+  background-color: #ff00ff; }
 
-Gui--OverlayToolButton[objectName="OBTN Overlay"] {
-  image: url(qss:@IconsLocationFolderName/overlay-lightgray.svg);
-}
+QSint--ActionGroup QFrame[class="content"] {
+  background-color: @FieldBackground;
+  /* Task Panel background color */ }
 
-Gui--OverlayToolButton[objectName="OBTN Overlay"]:hover {
-  image: url(qss:@IconsLocationFolderName/overlay-@StylesheetIconsColor.svg);
-}
+QSint--ActionGroup QFrame[class="content"] > QWidget {
+  background-color: @SurfaceBase;
+  /* Task Panel background color */ }
 
-Gui--OverlayToolButton[objectName="OBTN AutoMode"] {
-  image: url(qss:@IconsLocationFolderName/mode-lightgray.svg);
-}
+QComboBox QAbstractItemView {
+  background-color: @SurfaceOverlay; }
 
-Gui--OverlayToolButton[objectName="OBTN AutoMode"]:hover {
-  image: url(qss:@IconsLocationFolderName/mode-@StylesheetIconsColor.svg);
-}
+QTreeView::indicator {
+  border: @BorderWidth solid @IndicatorBorder; }
 
+QTreeView::indicator:checked {
+  image: url(qss:cleanlook_images/check_@IconVariant.svg); }
+
+QCheckBox,
+QLabel {
+  background-color: transparent; }
+
+Gui--PropertyEditor--PropertyEditor > QWidget > QWidget > QLabel {
+  background-color: @SurfaceBase; }
+
+QCheckBox::indicator {
+  background-color: @ControlBackground; }
 
 /*==================================================================================================
-Clean look: what differs from FreeCAD's "Freecad Overlay.qss"
+Clean look: what differs from OpenTheme (tools/make_theme.py adds this)
 ==================================================================================================*/
 
 /* model tree: no background, no frame, every name on a small dark label */
-Gui--OverlayTabWidget Gui--TreePanel QTreeView {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems {
   background-color: transparent;
   border: none;
   show-decoration-selected: 0;
 }
 /* A background colour here would fill the whole row, a border image only fills the name. */
-Gui--OverlayTabWidget Gui--TreePanel QTreeView::item {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems::item {
+  background: none;
   border: 2px solid transparent;
-  border-image: url(qss:overlay/icons/tree-label.svg) 2 2 2 2 stretch stretch;
+  border-image: url(qss:cleanlook_images/tree-label.svg) 2 2 2 2 stretch stretch;
+  margin: 0px;
   padding: 0px 3px 0px 0px;
 }
-Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:!selected:hover {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems::item:!selected:hover {
   background: none;
-  border-image: url(qss:overlay/icons/tree-label-hover.svg) 2 2 2 2 stretch stretch;
+  border: 2px solid transparent;
+  border-image: url(qss:cleanlook_images/tree-label-hover.svg) 2 2 2 2 stretch stretch;
 }
-Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:selected {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems::item:selected {
+  border: 2px solid transparent;
   border-image: none;
-  background-color: @AccentBackgroundColor;
+  color: @TextOnAccent;
+  background-color: @AccentStrong;
 }
 
-/* property editor: dark, no frame */
+/* no shadow around the panels: the labels are enough, and the 3D view stays clean */
+Gui--OverlayTabWidget {
+  qproperty-effectColor: @3DViewBackgroundRefColor;
+  qproperty-effectBlurRadius: 0;
+}
+
+/* property editor: dark, no frame, the empty part see-through */
 Gui--OverlayTabWidget Gui--PropertyEditor--PropertyEditor {
   background-color: transparent;
   border: none;
-  qproperty-itemBackground: rgba(38, 38, 38, 225);
+  qproperty-itemBackground: rgba(34, 36, 40, 230);
 }
 
 /* task panel: dark collapsible sections */
+Gui--OverlayTabWidget Gui--TaskView--TaskView QScrollArea,
+Gui--OverlayTabWidget Gui--TaskView--TaskView QScrollArea > QWidget > QWidget {
+  background-color: transparent;
+  border: none;
+}
 Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="header"] {
-  background-color: rgb(34, 34, 34);
+  background-color: @SurfaceOverlay;
   border: none;
   border-radius: 0px;
 }
 Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="content"] {
-  background-color: rgba(43, 43, 43, 240);
+  background-color: rgba(34, 36, 40, 240);
   border: none;
   border-radius: 0px;
 }
+
+/* a little tighter, so that a normal task fits without a scroll bar */
+Gui--OverlayTabWidget QSint--ActionGroup QComboBox {
+  padding: 2px 18px 2px 8px;
+}
+Gui--OverlayTabWidget QSint--ActionGroup QLineEdit,
+Gui--OverlayTabWidget QSint--ActionGroup QAbstractSpinBox {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+Gui--OverlayTabWidget QSint--ActionGroup QAbstractSpinBox > QLineEdit {
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+Gui--OverlayTabWidget QSint--ActionGroup QAbstractSpinBox {
+  max-height: 21px;
+}
 Gui--OverlayTabWidget QSint--ActionGroup QGroupBox {
-  background-color: rgb(54, 54, 54);
-  border: 1px solid rgb(70, 70, 70);
+  border-top: 1px solid @BorderStrong;
+  margin-top: 1ex;
+  padding-top: 6px;
+}
+Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="content"] QToolButton,
+Gui--OverlayTabWidget QSint--ActionGroup QFrame[class="content"] QPushButton {
+  padding: 2px 10px 2px 10px;
+}
+Gui--OverlayTabWidget QListView::item {
+  margin: 0px;
+  padding: 0px 2px;
+}
+Gui--OverlayTabWidget QTreeView {
+  padding: 0px;
+}
+
+/* View and Data under the properties: slim, as the other tabs */
+Gui--OverlayTabWidget QTabWidget QTabBar::tab,
+Gui--OverlayTabWidget QTabWidget QTabBar::tab:hover {
+  border: 0px;
+  border-radius: 0px;
+  border-bottom: 2px solid transparent;
+  margin: 0px;
+  padding: 3px 10px 3px 10px;
+  color: @TextSecondary;
+  background-color: @SurfaceBase;
+}
+Gui--OverlayTabWidget QTabWidget QTabBar::tab:selected {
+  color: @TextStrong;
+  border-bottom: 2px solid @AccentColor;
 }

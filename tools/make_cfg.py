@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: LGPL-2.1-or-later
 """Writes "Clean look/Clean look.cfg", "Clean look/post.FCMacro" and SETTINGS.md, and the list of settings in
-"Clean look off/post.FCMacro". The layout is in the table below; all other colours are those of FreeCAD's own theme FreeCAD Dark."""
+"Clean look off/post.FCMacro":
+
+  make_cfg.py <folder of OpenTheme> [<FreeCAD Dark.cfg>]
+
+The layout is in the table below. The colours are those of FreeCAD's own theme FreeCAD Dark, and over them those
+of OpenTheme's OpenDark (see NOTICE). Of OpenDark.cfg only colours that FreeCAD Dark sets too and the two of the
+tree are taken: nothing about sketch behaviour, navigation, drawing speed, fonts or the start page."""
 import os
 import re
 import sys
@@ -21,10 +27,10 @@ SETTINGS = {
         "Ordered": "AssemblyWorkbench,PartDesignWorkbench,SketcherWorkbench,PartWorkbench,CAMWorkbench,TechDrawWorkbench",
         "Disabled": "NoneWorkbench,BIMWorkbench,DraftWorkbench,FemWorkbench,InspectionWorkbench,MaterialWorkbench,MeshWorkbench,"
                     "OpenSCADWorkbench,PointsWorkbench,ReverseEngineeringWorkbench,RobotWorkbench,SpreadsheetWorkbench,SurfaceWorkbench,TestWorkbench"},
-    "BaseApp/Preferences/MainWindow": {"Theme": "Clean look", "StyleSheet": "Clean look.qss", "QtStyle": "FreeCAD",
+    "BaseApp/Preferences/MainWindow": {"Theme": "Clean look", "StyleSheet": "Clean look.qss", "QtStyle": "Fusion",
                                        "OverlayActiveStyleSheet": "Clean look overlay.qss"},
     "BaseApp/Preferences/View": {
-        "Simple": True, "Gradient": False, "RadialGradient": False, "UseBackgroundColorMid": False, "BackgroundColor": c(0x3F3F3F),
+        "Simple": True, "Gradient": False, "RadialGradient": False, "UseBackgroundColorMid": False, "BackgroundColor": c(0x35383C),
         "DockOverlayHideTabBar": True},
     "BaseApp/Preferences/TreeView": {"ItemBackground": 0, "ItemBackgroundPadding": 8, "HideHeaderView": True,
                                      "HideScrollBar": True, "HideColumn": True},
@@ -44,25 +50,43 @@ SETTINGS = {
 
 
 TYPES = {"FCBool": lambda v: v == "1", "FCInt": int, "FCUInt": int, "FCText": str}
-DARK = sys.argv[1] if len(sys.argv) > 1 else "/usr/share/freecad/Gui/PreferencePacks/FreeCAD Dark/FreeCAD Dark.cfg"
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+OPEN = os.path.join(sys.argv[1], "OpenDark", "OpenDark.cfg")
+# Not taken from it. Shape colours: FreeCAD saves them in the model files, new parts would have light edges.
+NOT = {"DefaultShapeLineColor", "DefaultShapeColor", "BackgroundColor"}
+DARK = sys.argv[2] if len(sys.argv) > 2 else "/usr/share/freecad/Gui/PreferencePacks/FreeCAD Dark/FreeCAD Dark.cfg"
 
 
-def with_dark():
-    """The settings of FreeCAD Dark, then those of this pack. {(group, name): (kind, value)}"""
+def read(file):
+    """{(group, name): (kind, value)} of a settings file"""
     out = {}
 
     def walk(e, path):
         for x in e:
             if x.tag == "FCParamGroup":
                 walk(x, path + [x.get("Name")])
-            else:
+            elif x.tag in TYPES:
                 out["/".join(path), x.get("Name")] = x.tag, TYPES[x.tag](x.get("Value") if x.tag != "FCText" else x.text or "")
-    walk(X.parse(DARK).getroot()[0], [])
+    walk(X.parse(file).getroot()[0], [])
+    return out
+
+
+def all_settings():
+    """The settings with where each comes from: {(group, name): (kind, value)}, {(group, name): text}"""
+    out = read(DARK)
+    source = {k: "FreeCAD Dark" for k in out}
+    for (path, k), v in read(OPEN).items():
+        colour = v[0] == "FCUInt" or re.fullmatch("#[0-9a-fA-F]{6}", str(v[1]))
+        if colour and k not in NOT and (path, k) in out:
+            source[path, k] = "OpenTheme"
+            out[path, k] = v
     for path, values in SETTINGS.items():
         for k, v in values.items():
             kind = "FCBool" if isinstance(v, bool) else "FCText" if isinstance(v, str) else "FCUInt" if "Color" in k or k == "ItemBackground" else "FCInt"
             out[path, k] = kind, v
-    return out
+            source[path, k] = "Clean look"
+    return out, source
 
 
 def tree(settings):
@@ -102,11 +126,11 @@ for bar in window.findChildren(QtWidgets.QToolBar):
 '''
 
 if __name__ == "__main__":
-    ALL = with_dark()
+    ALL, SOURCE = all_settings()
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(here, "Clean look", "Clean look.cfg"), "wb") as f:
         f.write(b'<?xml version="1.0" encoding="UTF-8" standalone="no" ?>\n' + X.tostring(tree(ALL), encoding="UTF-8", xml_declaration=False) + b"\n")
-    print(sum(len(v) for v in SETTINGS.values()), "layout settings,", len(ALL), "with the colours of FreeCAD Dark")
+    print(len(ALL), "settings:", {s: list(SOURCE.values()).count(s) for s in sorted(set(SOURCE.values()))})
     order = {k.split("/")[-1]: v["Top"] for k, v in SETTINGS.items() if k.startswith("Tux/")}
     with open(os.path.join(here, "Clean look", "post.FCMacro"), "w") as f:
         f.write(MACRO % "".join("    %r:\n        %r,\n" % x for x in order.items()))
@@ -120,11 +144,13 @@ if __name__ == "__main__":
     table = "".join("    %r: %r,\n" % (p, tuple(sorted(n))) for p, n in sorted(some.items()))
     with open(off, "w") as f:
         f.write(re.sub(r"SOME = \{.*?\n\}\n", lambda m: "SOME = {\n" + table + "}\n", text, flags=re.S))
-    show = lambda kind, k, v: "`%s`" % ("#%08X" % v if kind == "FCUInt" else v)
-    mine = {(p, k) for p, v in SETTINGS.items() for k in v}
-    rows = lambda keys: "".join("| %s | %s | %s |\n" % (p, k, show(ALL[p, k][0], k, ALL[p, k][1])) for p, k in sorted(keys))
+    show = lambda kind, v: "`%s`" % ("#%08X" % v if kind == "FCUInt" else v)
+    text = ("# Every setting Clean look changes\n\nMade by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: "
+            "not the navigation style, units, shortcuts, sketch behaviour, recent files or window size.\n")
+    for s, title in (("Clean look", "Layout, our own"), ("OpenTheme", "Colours from OpenTheme (OpenDark.cfg)"),
+                     ("FreeCAD Dark", "Colours from FreeCAD's own theme FreeCAD Dark, where OpenDark has none or where we kept them")):
+        keys = sorted(k for k in ALL if SOURCE[k] == s)
+        text += "\n## %s (%d)\n\n| Group | Setting | Value |\n|---|---|---|\n" % (title, len(keys))
+        text += "".join("| %s | %s | %s |\n" % (p, k, show(*ALL[p, k])) for p, k in keys)
     with open(os.path.join(here, "SETTINGS.md"), "w") as f:
-        f.write("# Every setting Clean look changes\n\nMade by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: "
-                "not the navigation style, units, shortcuts, recent files or window size.\n\n## Layout (%d)\n\n| Group | Setting | Value |\n|---|---|---|\n" % len(mine)
-                + rows(mine) + "\n## Colours, the same as FreeCAD's own theme FreeCAD Dark (%d)\n\n| Group | Setting | Value |\n|---|---|---|\n" % (len(ALL) - len(mine))
-                + rows(set(ALL) - mine))
+        f.write(text)

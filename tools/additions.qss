@@ -1,11 +1,14 @@
 
 /*==================================================================================================
-Clean look: what differs from FreeCAD.qss (tools/make_qss.py adds this to a copy of it)
+Clean look: what differs from OpenTheme (tools/make_theme.py adds this)
 ==================================================================================================*/
 
 /* row 1: menu, quick icons, workbench tabs */
 QMenuBar {
   background-color: @GeneralBackgroundColor;
+  border: 0px;
+  padding: 0px;
+  spacing: 0px;
 }
 QMenuBar::item {
   padding: 6px 7px 7px 7px;
@@ -35,16 +38,23 @@ Gui--WorkbenchTabWidget QTabBar::tab:top:selected {
   border-radius: 0px;
   margin: 0px;
   padding: 0px 8px 0px 8px;
-  min-height: 30px;
-  max-height: 30px;
+  min-height: 28px;
+  max-height: 28px;
   font-weight: normal;
+  color: @TextSecondary;
   background-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+Gui--WorkbenchTabWidget QTabBar, QTabBar#mdiAreaTabBar {
+  margin: 0px;
 }
 Gui--WorkbenchTabWidget QTabBar::tab:top:!selected:hover {
   background-color: @GeneralBackgroundHoverColor;
 }
 Gui--WorkbenchTabWidget QTabBar::tab:top:selected {
+  color: @TextStrong;
   background-color: @3DViewBackgroundRefColor;
+  border-bottom: 2px solid @AccentColor;
 }
 
 /* row 2 */
@@ -59,8 +69,18 @@ QTabBar#mdiAreaTabBar::tab:bottom:selected,
 QTabBar#mdiAreaTabBar::tab:bottom:!selected:hover {
   border: 0px;
   border-radius: 0px;
+  margin: 0px;
   padding: 2px 6px 2px 6px;
   font-weight: normal;
+  color: @TextSecondary;
+  background-color: transparent;
+}
+QTabBar#mdiAreaTabBar::tab:bottom:!selected:hover {
+  background-color: @GeneralBackgroundHoverColor;
+}
+QTabBar#mdiAreaTabBar::tab:bottom:selected {
+  color: @TextStrong;
+  background-color: @3DViewBackgroundRefColor;
 }
 QStatusBar {
   max-height: 24px;
@@ -71,4 +91,106 @@ QStatusBar QPushButton, QStatusBar QToolButton {
   margin: 0px;
   border: 0px;
   max-height: 20px;
+}
+QStatusBar QPushButton, QStatusBar QToolButton {
+  background-color: transparent;
+  color: @TextSecondary;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+QStatusBar QPushButton:hover, QStatusBar QToolButton:hover {
+  color: @TextStrong;
+  background-color: @GeneralBackgroundHoverColor;
+}
+QStatusBar QPushButton:checked, QStatusBar QToolButton:checked {
+  color: @TextStrong;
+  background-color: @AccentSubtle;
+}
+QMainWindow {
+  border: 0px;
+}
+
+/* Rules that FreeCAD's own stylesheet has and OpenTheme has not */
+Gui--StatefulLabel[state="empty"] {
+  color: @SketcherEmptySketchColor;
+}
+Gui--StatefulLabel[state="under_constrained"] {
+  color: @SketcherUnderConstrainedColor;
+}
+Gui--StatefulLabel[state="fully_constrained"] {
+  color: @SketcherFullyConstrainedColor;
+  font-weight: bold;
+}
+Gui--StatefulLabel[state="conflicting_constraints"] {
+  color: @SketcherConflictingConstraintsColor;
+  font-weight: bold;
+}
+Gui--StatefulLabel[state="malformed_constraints"] {
+  color: @SketcherMalformedConstraintsColor;
+  font-weight: bold;
+}
+Gui--StatefulLabel[state="solver_failed"] {
+  color: @SketcherSolverFailedColor;
+  font-weight: bold;
+}
+Gui--StatefulLabel[state="redundant_constraints"] {
+  color: @SketcherRedundantConstraintsColor;
+}
+Gui--StatefulLabel[state="partially_redundant_constraints"] {
+  color: @SketcherPartiallyRedundantConstraintsColor;
+}
+Gui--UrlLabel {
+  color: @TextLink;
+  text-decoration: underline;
+}
+QLineEdit[validationState="error"], QComboBox[validationState="error"] {
+  border: 1px solid @StatusError;
+}
+Gui--SplitButton QPushButton[splitRole="main"] {
+  border-right: none;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+Gui--SplitButton QToolButton[splitRole="menu"] {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
+QSplitter::handle {
+  image: none;
+  background-color: transparent;
+}
+QSplitter::handle:hover {
+  background-color: @AccentSubtle;
+}
+QSlider {
+  background-color: transparent;
+}
+QSlider::groove:horizontal {
+  background-color: @FieldBackground;
+  border: 1px solid @FieldBorder;
+  height: 4px;
+  border-radius: 3px;
+}
+QSlider::sub-page:horizontal {
+  background-color: @AccentColor;
+  border: 1px solid @FieldBorder;
+  height: 4px;
+  border-radius: 3px;
+}
+QSlider::handle:horizontal {
+  background-color: @TextSecondary;
+  border: 0px;
+  width: 10px;
+  margin: -4px 0px;
+  border-radius: 5px;
+}
+QSlider::handle:horizontal:hover {
+  background-color: @TextStrong;
+}
+QWidget#thumbnailWidget {
+  background-color: @ViewHeaderBackground;
+  border: 1px solid @BorderStrong;
+}
+QWidget#thumbnailWidget[state="hovered"], QWidget#thumbnailWidget[state="pressed"] {
+  border: 1px solid @AccentColor;
 }

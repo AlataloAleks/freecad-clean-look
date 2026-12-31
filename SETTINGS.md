@@ -1,8 +1,8 @@
 # Every setting Clean look changes
 
-Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not the navigation style, units, shortcuts, recent files or window size.
+Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not the navigation style, units, shortcuts, sketch behaviour, recent files or window size.
 
-## Layout (50)
+## Layout, our own (50)
 
 | Group | Setting | Value |
 |---|---|---|
@@ -30,7 +30,7 @@ Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not t
 | BaseApp/Preferences/General | MenuBarIconSize | `18` |
 | BaseApp/Preferences/General | ToolbarIconSize | `20` |
 | BaseApp/Preferences/MainWindow | OverlayActiveStyleSheet | `Clean look overlay.qss` |
-| BaseApp/Preferences/MainWindow | QtStyle | `FreeCAD` |
+| BaseApp/Preferences/MainWindow | QtStyle | `Fusion` |
 | BaseApp/Preferences/MainWindow | StyleSheet | `Clean look.qss` |
 | BaseApp/Preferences/MainWindow | Theme | `Clean look` |
 | BaseApp/Preferences/TreeView | HideColumn | `True` |
@@ -38,7 +38,7 @@ Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not t
 | BaseApp/Preferences/TreeView | HideScrollBar | `True` |
 | BaseApp/Preferences/TreeView | ItemBackground | `#00000000` |
 | BaseApp/Preferences/TreeView | ItemBackgroundPadding | `8` |
-| BaseApp/Preferences/View | BackgroundColor | `#3F3F3FFF` |
+| BaseApp/Preferences/View | BackgroundColor | `#35383CFF` |
 | BaseApp/Preferences/View | DockOverlayHideTabBar | `True` |
 | BaseApp/Preferences/View | Gradient | `False` |
 | BaseApp/Preferences/View | RadialGradient | `False` |
@@ -57,14 +57,14 @@ Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not t
 | Tux/PersistentToolbars/User/SketcherWorkbench | Saved | `True` |
 | Tux/PersistentToolbars/User/SketcherWorkbench | Top | `File,Edit,View,Workbench,Sketcher,Edit Mode,Geometries,Constraints,Sketcher Tools,B-Spline Tools,Visual Helpers` |
 
-## Colours, the same as FreeCAD's own theme FreeCAD Dark (98)
+## Colours from OpenTheme (OpenDark.cfg) (81)
 
 | Group | Setting | Value |
 |---|---|---|
 | BaseApp/Preferences/Editor | Block comment | `#CE917800` |
 | BaseApp/Preferences/Editor | Bookmark | `#00FFFF00` |
-| BaseApp/Preferences/Editor | Breakpoint | `#FF000000` |
-| BaseApp/Preferences/Editor | Character | `#FF000000` |
+| BaseApp/Preferences/Editor | Breakpoint | `#FF878700` |
+| BaseApp/Preferences/Editor | Character | `#FF878700` |
 | BaseApp/Preferences/Editor | Class name | `#4EC9B000` |
 | BaseApp/Preferences/Editor | Comment | `#6A995500` |
 | BaseApp/Preferences/Editor | Current line highlight | `#1F3D5C00` |
@@ -84,66 +84,49 @@ Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not t
 | BaseApp/Preferences/Mod/Arch | WindowColor | `#212D42FF` |
 | BaseApp/Preferences/Mod/Arch | WindowGlassColor | `#5DB7CBFF` |
 | BaseApp/Preferences/Mod/Arch | defaultSpaceColor | `#FF1D00FF` |
-| BaseApp/Preferences/Mod/CAM | DefaultBBoxNormalColor | `#F1F3F5FF` |
-| BaseApp/Preferences/Mod/CAM | DefaultBBoxSelectionColor | `#22B8CFFF` |
-| BaseApp/Preferences/Mod/CAM | DefaultHighlightPathColor | `#FD7E13FF` |
-| BaseApp/Preferences/Mod/CAM | DefaultNormalPathColor | `#40C057FF` |
-| BaseApp/Preferences/Mod/CAM | DefaultPathMarkerColor | `#74B816FF` |
-| BaseApp/Preferences/Mod/CAM | DefaultProbePathColor | `#FCC419FF` |
-| BaseApp/Preferences/Mod/CAM | DefaultRapidPathColor | `#FA5252FF` |
 | BaseApp/Preferences/Mod/Draft | constructioncolor | `#2C7DFFFF` |
-| BaseApp/Preferences/Mod/Draft | gridColor | `#303030FF` |
-| BaseApp/Preferences/Mod/Draft | gridTransparency | `0` |
-| BaseApp/Preferences/Mod/Draft | snapcolor | `#FFAA00FF` |
-| BaseApp/Preferences/Mod/Measure/Appearance | DefaultLineColor | `#F8F9FAFF` |
-| BaseApp/Preferences/Mod/Measure/Appearance | DefaultTextBackgroundColor | `#212529FF` |
-| BaseApp/Preferences/Mod/Measure/Appearance | DefaultTextColor | `#F8F9FAFF` |
-| BaseApp/Preferences/Mod/PartDesign | DefaultDatumLineColor | `#FA9610FF` |
-| BaseApp/Preferences/Mod/Sketcher/General | GridDivLineColor | `#303030FF` |
-| BaseApp/Preferences/Mod/Sketcher/General | GridLineColor | `#303030FF` |
-| BaseApp/Preferences/Mod/Sketcher/General | SketchFaceColor | `#FFD43B40` |
+| BaseApp/Preferences/Mod/Draft | gridColor | `#4A4F55FF` |
+| BaseApp/Preferences/Mod/Draft | snapcolor | `#FFFFFFFF` |
+| BaseApp/Preferences/Mod/Measure/Appearance | DefaultLineColor | `#F8F8FAFF` |
+| BaseApp/Preferences/Mod/Measure/Appearance | DefaultTextBackgroundColor | `#222428FF` |
+| BaseApp/Preferences/Mod/Measure/Appearance | DefaultTextColor | `#F8F8FAFF` |
+| BaseApp/Preferences/Mod/Sketcher/General | GridDivLineColor | `#4A4F55FF` |
+| BaseApp/Preferences/Mod/Sketcher/General | GridLineColor | `#4A4F55FF` |
 | BaseApp/Preferences/Mod/Spreadsheet | AliasedCellBackgroundColor | `#1864ab` |
-| BaseApp/Preferences/Mod/Spreadsheet | NegativeNumberColor | `#f8f9fa` |
-| BaseApp/Preferences/Mod/Spreadsheet | PositiveNumberColor | `#f8f9fa` |
-| BaseApp/Preferences/Mod/Spreadsheet | TextColor | `#f8f9fa` |
-| BaseApp/Preferences/Mod/TechDraw/Colors | Background | `#212529FF` |
-| BaseApp/Preferences/Mod/TechDraw/Colors | CutSurfaceColor | `#CED4DAFF` |
-| BaseApp/Preferences/Mod/TechDraw/Colors | FaceColor | `#F1F3F5FF` |
+| BaseApp/Preferences/Mod/Spreadsheet | NegativeNumberColor | `#f8f8fa` |
+| BaseApp/Preferences/Mod/Spreadsheet | PositiveNumberColor | `#f8f8fa` |
+| BaseApp/Preferences/Mod/Spreadsheet | TextColor | `#f8f8fa` |
+| BaseApp/Preferences/Mod/TechDraw/Colors | Background | `#222428FF` |
+| BaseApp/Preferences/Mod/TechDraw/Colors | CutSurfaceColor | `#CED3D7FF` |
+| BaseApp/Preferences/Mod/TechDraw/Colors | FaceColor | `#F2F2F4FF` |
 | BaseApp/Preferences/Mod/TechDraw/Colors | GeomHatch | `#000000FF` |
 | BaseApp/Preferences/Mod/TechDraw/Colors | Hatch | `#000000FF` |
 | BaseApp/Preferences/Mod/TechDraw/Colors | HiddenColor | `#000000FF` |
-| BaseApp/Preferences/Mod/TechDraw/Colors | LightTextColor | `#FFFFFFFF` |
 | BaseApp/Preferences/Mod/TechDraw/Colors | NormalColor | `#000000FF` |
-| BaseApp/Preferences/Mod/TechDraw/Colors | PreSelectColor | `#0AC8FFFF` |
-| BaseApp/Preferences/Mod/TechDraw/Colors | SelectColor | `#00ABFFFF` |
+| BaseApp/Preferences/Mod/TechDraw/Colors | PreSelectColor | `#0C8599FF` |
+| BaseApp/Preferences/Mod/TechDraw/Colors | SelectColor | `#0C8599FF` |
 | BaseApp/Preferences/Mod/TechDraw/Decorations | CenterColor | `#000000FF` |
 | BaseApp/Preferences/Mod/TechDraw/Decorations | HighlightColor | `#000000FF` |
 | BaseApp/Preferences/Mod/TechDraw/Decorations | SectionColor | `#000000FF` |
 | BaseApp/Preferences/Mod/TechDraw/Decorations | VertexColor | `#000000FF` |
-| BaseApp/Preferences/NaviCube | Color | `#D0D0D0FF` |
-| BaseApp/Preferences/OutputWindow | colorError | `#FD7C6200` |
+| BaseApp/Preferences/OutputWindow | colorError | `#FF8787FF` |
 | BaseApp/Preferences/OutputWindow | colorLogging | `#55AAFFFF` |
 | BaseApp/Preferences/OutputWindow | colorText | `#D4D4D4FF` |
-| BaseApp/Preferences/OutputWindow | colorWarning | `#FF945FFF` |
-| BaseApp/Preferences/Themes | ThemeAccentColor1 | `#00ABFFFF` |
-| BaseApp/Preferences/Themes | ThemeAccentColor2 | `#B477FFFF` |
-| BaseApp/Preferences/Themes | ThemeAccentColor3 | `#557BB6FF` |
-| BaseApp/Preferences/TreeView | TreeActiveColor | `#35A047FF` |
-| BaseApp/Preferences/TreeView | TreeEditColor | `#00ABFFFF` |
-| BaseApp/Preferences/View | AnnotationTextColor | `#ADB5BDFF` |
-| BaseApp/Preferences/View | AxisLetterColor | `#C4C4C4FF` |
-| BaseApp/Preferences/View | BoundingBoxColor | `#F1F3F5FF` |
-| BaseApp/Preferences/View | CbLabelColor | `#ADB5BDFF` |
+| BaseApp/Preferences/OutputWindow | colorWarning | `#FD7C62FF` |
+| BaseApp/Preferences/TreeView | TreeActiveColor | `#22527DFF` |
+| BaseApp/Preferences/TreeView | TreeEditColor | `#557BB6FF` |
+| BaseApp/Preferences/View | AnnotationTextColor | `#AEB4BAFF` |
+| BaseApp/Preferences/View | AxisLetterColor | `#AEB4BAFF` |
+| BaseApp/Preferences/View | BoundingBoxColor | `#F2F2F4FF` |
+| BaseApp/Preferences/View | CbLabelColor | `#AEB4BAFF` |
 | BaseApp/Preferences/View | ConstrainedDimColor | `#FA5252FF` |
 | BaseApp/Preferences/View | ConstrainedIcoColor | `#FA5252FF` |
 | BaseApp/Preferences/View | ConstructionColor | `#339AF0FF` |
-| BaseApp/Preferences/View | CreateLineColor | `#F1F3F5FF` |
-| BaseApp/Preferences/View | CursorCrosshairColor | `#F1F3F5FF` |
-| BaseApp/Preferences/View | CursorTextColor | `#ADB5BDFF` |
-| BaseApp/Preferences/View | DeactivatedConstrDimColor | `#868E96FF` |
-| BaseApp/Preferences/View | DefaultShapeColor | `#727980FF` |
-| BaseApp/Preferences/View | DefaultShapeLineColor | `#000000FF` |
-| BaseApp/Preferences/View | EditedEdgeColor | `#F1F3F5FF` |
+| BaseApp/Preferences/View | CreateLineColor | `#F2F2F4FF` |
+| BaseApp/Preferences/View | CursorCrosshairColor | `#F2F2F4FF` |
+| BaseApp/Preferences/View | CursorTextColor | `#AEB4BAFF` |
+| BaseApp/Preferences/View | DeactivatedConstrDimColor | `#878D93FF` |
+| BaseApp/Preferences/View | EditedEdgeColor | `#F2F2F4FF` |
 | BaseApp/Preferences/View | EditedVertexColor | `#FA5252FF` |
 | BaseApp/Preferences/View | ExprBasedConstrDimColor | `#FD7E14FF` |
 | BaseApp/Preferences/View | ExternalColor | `#CC5DE8FF` |
@@ -152,10 +135,32 @@ Made by tools/make_cfg.py. Colours are #RRGGBBAA. Nothing else is changed: not t
 | BaseApp/Preferences/View | FullyConstraintConstructionPointColor | `#FAA7A7FF` |
 | BaseApp/Preferences/View | FullyConstraintElementColor | `#00AA7FFF` |
 | BaseApp/Preferences/View | FullyConstraintInternalAlignmentColor | `#92C6F0FF` |
-| BaseApp/Preferences/View | HighlightColor | `#0AC8FFFF` |
+| BaseApp/Preferences/View | HighlightColor | `#15AABFFF` |
 | BaseApp/Preferences/View | InternalAlignedGeoColor | `#339AF0FF` |
-| BaseApp/Preferences/View | InvalidSketchColor | `#FF6D00FF` |
+| BaseApp/Preferences/View | InvalidSketchColor | `#FD7E14FF` |
 | BaseApp/Preferences/View | NonDrivingConstrDimColor | `#339AF0FF` |
-| BaseApp/Preferences/View | SelectionColor | `#00ABFFFF` |
-| BaseApp/Preferences/View | SketchEdgeColor | `#F1F3F5FF` |
-| BaseApp/Preferences/View | SketchVertexColor | `#F1F3F5FF` |
+| BaseApp/Preferences/View | SelectionColor | `#22B8CFFF` |
+| BaseApp/Preferences/View | SketchEdgeColor | `#F2F2F4FF` |
+| BaseApp/Preferences/View | SketchVertexColor | `#F2F2F4FF` |
+
+## Colours from FreeCAD's own theme FreeCAD Dark, where OpenDark has none or where we kept them (17)
+
+| Group | Setting | Value |
+|---|---|---|
+| BaseApp/Preferences/Mod/CAM | DefaultBBoxNormalColor | `#F1F3F5FF` |
+| BaseApp/Preferences/Mod/CAM | DefaultBBoxSelectionColor | `#22B8CFFF` |
+| BaseApp/Preferences/Mod/CAM | DefaultHighlightPathColor | `#FD7E13FF` |
+| BaseApp/Preferences/Mod/CAM | DefaultNormalPathColor | `#40C057FF` |
+| BaseApp/Preferences/Mod/CAM | DefaultPathMarkerColor | `#74B816FF` |
+| BaseApp/Preferences/Mod/CAM | DefaultProbePathColor | `#FCC419FF` |
+| BaseApp/Preferences/Mod/CAM | DefaultRapidPathColor | `#FA5252FF` |
+| BaseApp/Preferences/Mod/Draft | gridTransparency | `0` |
+| BaseApp/Preferences/Mod/PartDesign | DefaultDatumLineColor | `#FA9610FF` |
+| BaseApp/Preferences/Mod/Sketcher/General | SketchFaceColor | `#FFD43B40` |
+| BaseApp/Preferences/Mod/TechDraw/Colors | LightTextColor | `#FFFFFFFF` |
+| BaseApp/Preferences/NaviCube | Color | `#D0D0D0FF` |
+| BaseApp/Preferences/Themes | ThemeAccentColor1 | `#00ABFFFF` |
+| BaseApp/Preferences/Themes | ThemeAccentColor2 | `#B477FFFF` |
+| BaseApp/Preferences/Themes | ThemeAccentColor3 | `#557BB6FF` |
+| BaseApp/Preferences/View | DefaultShapeColor | `#727980FF` |
+| BaseApp/Preferences/View | DefaultShapeLineColor | `#000000FF` |
