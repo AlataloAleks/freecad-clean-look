@@ -7,6 +7,10 @@ It uses only what FreeCAD itself has for this: a preference pack, a theme, style
 the toolbar layout. There is no code running in the background and nothing in FreeCAD is patched.
 Inspired by AstoCAD, not connected with it.
 
+**The colours, the styles and the small images are based on [OpenTheme](https://github.com/obelisk79/OpenTheme) by Obelisk79**
+(its theme OpenDark, LGPL-2.1-or-later). Thank you! We changed them, so please report problems with this look here and not there.
+You do not need OpenTheme besides this, and having both does no harm. [NOTICE](NOTICE) says what comes from where.
+
 | Before | After |
 |---|---|
 | ![](screenshots/before_2_partdesign.png) | ![](screenshots/after_2_partdesign.png) |
@@ -76,14 +80,18 @@ after a restart.
 - all toolbars of Part Design, Sketcher, Assembly and Part in one row
 - Model panel floating on the left, Tasks on the right
 - tree without header, scroll bar and second column, and with a dark label behind each name
-- one flat background colour in the 3D view (`#3F3F3F`)
-- theme and stylesheets; all other colours are those of FreeCAD Dark. If you have set such colours yourself, they change, and
-  "Clean look off" brings them back.
+- one flat background colour in the 3D view (`#35383C`)
+- theme and stylesheets
+- colours of the 3D view, sketcher, editor and so on: 81 from OpenTheme, 17 from FreeCAD's own theme FreeCAD Dark. If you have set
+  such colours yourself, they change, and "Clean look off" brings them back.
+- The colour of new parts and their edges is the one of FreeCAD Dark (grey with black edges), because FreeCAD saves it in your
+  files. OpenTheme has light edges.
 
 FreeCAD itself also writes about 450 default values into its settings the first time its preferences are closed with OK. That is
 normal and has nothing to do with this pack.
 
-Not changed: navigation style, units, shortcuts, language, recent files, colours of your models.
+Not changed: navigation style, units, shortcuts, language, sketch behaviour, drawing quality, fonts, start page, recent files, colours
+of the parts in your files. OpenTheme's own packs also set some of these; this one does not.
 
 ## Limits
 
@@ -92,9 +100,10 @@ Not changed: navigation style, units, shortcuts, language, recent files, colours
 - The menus stay as words in the first row. FreeCAD has no setting for one application button.
 - **Screens:** tested at 1920 x 1080, 1366 x 768 and 3840 x 2160 with scale 2. On the small one, some toolbars and the menu end in
   a **>>** button that holds the rest. At 1920 only Draft has one.
-- **Versions: tested only with FreeCAD 26.3 on Linux.** 1.0 and 1.1 are not tested. The stylesheets here are copies made from 26.3,
-  so expect wrong or missing colours in other versions.
-- After a FreeCAD update, `tools/make_qss.py` makes the main stylesheet again from the one that comes with FreeCAD.
+- **Versions: tested only with FreeCAD 26.3 on Linux.** 1.0 and 1.1 are not tested. OpenTheme says that its current files
+  need a version with style parameters, and has a separate branch for older ones. So expect wrong or missing colours there.
+- For a newer OpenTheme: `tools/make_theme.py <its folder>` and `tools/make_cfg.py <its folder>` make the files again. Our own rules are
+  in `tools/additions.qss` and `tools/overlay-additions.qss`.
 - FreeCAD 26.3 can crash when the combined Model panel is switched to separate Tree and Property panels
   while a document is open. The pack does not touch that setting.
 
@@ -107,6 +116,7 @@ Not changed: navigation style, units, shortcuts, language, recent files, colours
 | `apply_dialog.py` | on and off in the preferences window (`LOOK_ARG=on`, `ok`, `off`) |
 | `check_look.py` | one row in every workbench, tabs, floating panels, after a restart |
 | `test_mouse.py` | real mouse clicks go through the empty panel and select names in the tree |
+| `test_theme.py` | readable tabs, lists, solver messages and drawing fields in the sketcher; a normal task fits |
 | `test_panels.py` | every panel and toolbar can be opened; spreadsheet and drawing |
 | `test_tryout.py` | with the add-on Try out |
 | `test_speed.py` | time per frame with 1200 parts |
@@ -114,5 +124,5 @@ Not changed: navigation style, units, shortcuts, language, recent files, colours
 
 ## Licence
 
-LGPL-2.1-or-later. `Clean look/Clean look.qss` and `Clean look/parameters/Clean look.yaml` are made from FreeCAD's own files,
-which have the same licence.
+LGPL-2.1-or-later, see [LICENSE](LICENSE). Parts from OpenTheme and FreeCAD have the same licence, see [NOTICE](NOTICE) and
+[LICENSE.OpenTheme](LICENSE.OpenTheme).

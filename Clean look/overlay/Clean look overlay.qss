@@ -1,4 +1,4 @@
-/* Made by tools/make_theme.py of Clean look from OpenDark/overlay/OpenTheme_Overlay.qss of OpenTheme, (C) Obelisk79 and contributors,
+/* Made by tools/make_theme.py of Clean look from OpenDark/overlay/OpenTheme_Overlay.qss of OpenTheme by Obelisk79 (commit e516b65),
 LGPL-2.1-or-later, https://github.com/obelisk79/OpenTheme (see NOTICE). Changed: image folder renamed, the part "Clean look" at the end added. */
 
 * {
@@ -149,29 +149,30 @@ Clean look: what differs from OpenTheme (tools/make_theme.py adds this)
 ==================================================================================================*/
 
 /* model tree: no background, no frame, every name on a small dark label */
-Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView {
   background-color: transparent;
   border: none;
   show-decoration-selected: 0;
+  qproperty-indentation: 14;
 }
 /* A background colour here would fill the whole row, a border image only fills the name. */
-Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems::item {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView::item {
   background: none;
   border: 2px solid transparent;
   border-image: url(qss:cleanlook_images/tree-label.svg) 2 2 2 2 stretch stretch;
   margin: 0px;
   padding: 0px 3px 0px 0px;
 }
-Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems::item:!selected:hover {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:!selected:hover {
   background: none;
   border: 2px solid transparent;
   border-image: url(qss:cleanlook_images/tree-label-hover.svg) 2 2 2 2 stretch stretch;
 }
-Gui--OverlayTabWidget Gui--TreePanel QTreeView#DocumentTreeItems::item:selected {
+Gui--OverlayTabWidget Gui--TreePanel QTreeView::item:selected {
   border: 2px solid transparent;
-  border-image: none;
+  background: none;
+  border-image: url(qss:cleanlook_images/tree-label-selected.svg) 2 2 2 2 stretch stretch;
   color: @TextOnAccent;
-  background-color: @AccentStrong;
 }
 
 /* no shadow around the panels: the labels are enough, and the 3D view stays clean */

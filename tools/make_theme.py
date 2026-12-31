@@ -15,7 +15,7 @@ if len(sys.argv) != 2:
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(sys.argv[1], "OpenDark")
 OUT = os.path.join(os.path.dirname(HERE), "Clean look")
-NOTE = ("Made by tools/make_theme.py of Clean look from %s of OpenTheme, (C) Obelisk79 and contributors,\n"
+NOTE = ("Made by tools/make_theme.py of Clean look from %s of OpenTheme by Obelisk79 (commit e516b65),\n"
         "LGPL-2.1-or-later, https://github.com/obelisk79/OpenTheme (see NOTICE). Changed: %s")
 used = set()
 

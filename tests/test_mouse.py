@@ -39,6 +39,8 @@ def test():
             pump(0.15)
             hits += any(s.ObjectName == "Blocks" for s in Gui.Selection.getSelectionEx())
     check(hits >= 3, "clicks in the empty part of the tree panel reach the model: %d of 12 hit a block" % hits)
+    row = tw.visualItemRect(tw.topLevelItem(0)).height()
+    check(row <= 24, "the rows of the tree are slim: %d px" % row)
     # a click on a name selects that object
     tw.expandAll()
     pump(0.4)
@@ -60,7 +62,7 @@ def test():
     Gui.Selection.clearSelection()
     # wheel over the empty part zooms the view
     h = cam.height.getValue()
-    mouse_to(x0 + 200, y0 + 330)
+    mouse_to(x0 + 280, y0 + 330)
     pump(0.2)
     button(4, 1), button(4, 0)
     pump(0.6)

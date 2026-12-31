@@ -1,0 +1,26 @@
+Clean look for FreeCAD contains parts of other work.
+
+OpenTheme
+  Author:   Obelisk79 (as named in its package.xml; its files have no separate copyright line)
+  Link:     https://github.com/obelisk79/OpenTheme
+  Version:  commit e516b65382f1b7210dab714fb88b43cbd319d3fe, 2026-10-20
+  Licence:  LGPL-2.1-or-later, its licence file is kept as LICENSE.OpenTheme
+
+  Files made from it (by tools/make_theme.py and tools/make_cfg.py, December 2026):
+
+  Clean look                                   OpenTheme                               Changed
+  Clean look/Clean look.qss                    OpenDark/OpenTheme.qss                  image folder renamed, our rules added at the end
+  Clean look/overlay/Clean look overlay.qss    OpenDark/overlay/OpenTheme_Overlay.qss  image folder renamed, our rules added at the end
+  Clean look/parameters/Clean look.yaml        OpenDark/parameters/OpenDark.yaml       file name and first comment
+  Clean look/cleanlook_images/ *_ondark.svg,   OpenDark/opentheme_images/              not changed, only the 33 dark ones that are used
+    stop.png
+  Clean look/Clean look.cfg                    OpenDark/OpenDark.cfg                   81 colour values, listed in SETTINGS.md
+
+  Not from OpenTheme: tree-label.svg, tree-label-hover.svg, tree-label-selected.svg, the layout, the macros,
+  the tools and the tests.
+
+FreeCAD
+  Link:     https://github.com/FreeCAD/FreeCAD
+  Licence:  LGPL-2.1-or-later
+  17 colour values in Clean look/Clean look.cfg are those of its theme FreeCAD Dark (listed in SETTINGS.md). The rules for
+  the solver messages, split buttons and wrong input in Clean look.qss follow its FreeCAD.qss.

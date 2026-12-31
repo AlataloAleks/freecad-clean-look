@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>Clean look</name>
-  <description>A calm dark look: two thin rows at the top, workbenches as tabs, the model tree and the task panel floating over the 3D view.</description>
-  <version>0.1.0</version>
+  <description>A calm dark look: two thin rows at the top, workbenches as tabs, the model tree and the task panel floating over the 3D view. Colours and styles are based on OpenTheme by Obelisk79.</description>
+  <version>0.2.0</version>
   <date>2026-12-31</date>
   <maintainer email="338854577+AlataloAleks@users.noreply.github.com">AlataloAleks</maintainer>
+  <author>AlataloAleks</author>
+  <author>Obelisk79 (OpenTheme: colours, stylesheets and images)</author>
   <license file="LICENSE">LGPL-2.1-or-later</license>
   <url type="repository" branch="main">https://github.com/AlataloAleks/freecad-clean-look</url>
   <url type="readme">https://github.com/AlataloAleks/freecad-clean-look/blob/main/README.md</url>
@@ -13,15 +15,15 @@
     <preferencepack>
       <name>Clean look</name>
       <type>Theme</type>
-      <description>Two thin rows at the top, workbenches as tabs, floating model tree and task panel, dark. Restart FreeCAD after applying.</description>
-      <version>0.1.0</version>
+      <description>Two thin rows at the top, workbenches as tabs, floating model tree and task panel, dark (based on OpenTheme). Restart FreeCAD after applying.</description>
+      <version>0.2.0</version>
       <tag>dark</tag>
       <tag>layout</tag>
     </preferencepack>
     <preferencepack>
       <name>Clean look off</name>
       <description>Puts back the settings from before Clean look. Restart FreeCAD after applying.</description>
-      <version>0.1.0</version>
+      <version>0.2.0</version>
       <tag>layout</tag>
     </preferencepack>
   </content>

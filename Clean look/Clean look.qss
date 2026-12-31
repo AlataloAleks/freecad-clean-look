@@ -1,4 +1,4 @@
-/* Made by tools/make_theme.py of Clean look from OpenDark/OpenTheme.qss of OpenTheme, (C) Obelisk79 and contributors,
+/* Made by tools/make_theme.py of Clean look from OpenDark/OpenTheme.qss of OpenTheme by Obelisk79 (commit e516b65),
 LGPL-2.1-or-later, https://github.com/obelisk79/OpenTheme (see NOTICE). Changed: image folder renamed, the part "Clean look" at the end added. */
 
 * {
